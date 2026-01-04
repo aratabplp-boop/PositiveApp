@@ -1,0 +1,264 @@
+
+
+/* [物語]: ページ全体の文字と、フォーム要素（ボタン・テキストエリア）すべてに温かいフォントを適用する */
+body, button, input, textarea, select {
+    font-family: 'Zen Maru Gothic', sans-serif;
+}
+
+
+/* [物語]: ページ全体の空気感を「ぬくもり」で包む */
+body {
+    font-family: 'Zen Maru Gothic', sans-serif;
+    background-color: #FFFDF9; /* [色]: 優しいアイボリー（紙のような安心感） */
+    color: #4A4A4A;            /* [色]: 真っ黒ではなく、濃いグレーでトゲをなくす */
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* [意味]：入力エリアを大きく、書きやすく */
+textarea {
+    width: 100%;
+    height: 250px;
+    padding: 15px;
+    border: 2px solid #ddd;
+    border-radius: 12px;
+    box-sizing: border-box; /* [処理]：パディングを含めたサイズ計算 */
+    font-size: 16px;
+    resize: vertical;
+}
+
+.input-section{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* [物語]: ボタンを「信頼感のある青」から「心癒される薄い水色」へ */
+.btn-submit {
+    display: block;
+    width: 60%;
+    background-color: #B2EBF2; /* [色]: 柔らかい水色（空のような開放感） */
+    color: #455A64;            /* [色]: 文字を白ではなく濃いグレーにして視認性を確保 */
+    padding: 18px;
+    border: none;
+    border-radius: 50px;       /* [形]: ボタンも角丸（カプセル型）にして統一感 */
+    font-size: 18px;
+    font-weight: 700;          /* [処理]: 太字にして「クリックできること」を強調 */
+    cursor: pointer;
+    margin-top: 15px;
+    transition: all 0.3s ease; /* [処理]: 変化を滑らかに */
+    box-shadow: 0 4px 0 #81D4FA; /* [処理]: わずかな立体感（押しボタンらしさ） */
+}
+
+.btn-submit:hover {
+    background-color: #81D4FA; /* [色]: ホバー時は少しだけ色を濃く */
+    transform: translateY(2px); /* [処理]: 押した時に少し沈む演出 */
+    box-shadow: none;
+}
+
+/* [物語]: 画面を暗くしてモーダルを目立たせる背景 */
+.modal {
+    display: none; /* 最初は隠す */
+    position: fixed;
+    z-index: 1000;
+    left: 0; top: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0,0,0,0.4); /* 背景を少し暗く */
+}
+
+/* [物語]: モーダルの白いカード部分のサイズを制限する */
+.modal-content {
+    background-color: #FFFDF9;
+    margin: 5% auto;           /* 上下の余白を少し詰める */
+    padding: 25px;
+    border-radius: 20px;
+    width: 90%;                /* 横幅を少し広げて読みやすく */
+    max-width: 600px;
+    max-height: 85vh;          /* [処理]: 画面の高さの85%までに制限する */
+    overflow: hidden;          /* [処理]: はみ出た分をカードの外に出さない */
+    display: flex;             /* [処理]: 中身を縦に並べる準備 */
+    flex-direction: column;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    position: relative;
+}
+
+/* [物語]: タイトル部分は固定して、表だけをスクロールさせる */
+.modal-body {
+    flex: 1;                   /* [処理]: 残りの高さをすべて使う */
+    overflow-y: auto;          /* [処理]: 縦方向にスクロールバーを出す */
+    margin-top: 15px;
+    padding-right: 5px;        /* スクロールバーと文字の重なりを防ぐ余白 */
+}
+
+/* [処理]: スクロールバー自体も優しくデザイン（任意） */
+.modal-body::-webkit-scrollbar {
+    width: 6px;
+}
+.modal-body::-webkit-scrollbar-thumb {
+    background-color: #B2EBF2; /* ボタンと同じ水色 */
+    border-radius: 10px;
+}
+/* [物語]: ラベル解説表のデザイン */
+.label-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    font-size: 0.9rem;
+}
+.label-table th { background: #F0EBE3; padding: 10px; border-radius: 5px 5px 0 0; }
+.label-table td { padding: 12px 10px; border-bottom: 1px solid #EEE; }
+
+/* [物語]: ヘルプボタン（水色） */
+.btn-help {
+    background: none;
+    border: 2px solid #B2EBF2;
+    color: #455A64;
+    padding: 8px 16px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+
+
+.result-section {
+    /* display: none; 最初は隠しておく */
+    background: white;
+    margin-top: 30px;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+/* [物語]: 分析結果のカードを、ふんわりと浮き上がらせる */
+.result-container {
+    background: #ffffff;
+    border-radius: 24px;       /* [形]: 大きめの角丸で優しさを強調 */
+    box-shadow: 0 8px 30px rgba(0,0,0,0.02); /* [処理]: 非常に淡い影で軽やかに */
+    padding: 2rem;
+    margin-top: 2rem;
+}
+
+
+/* --- ダッシュボードのレイアウト --- */
+.dashboard {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.stat-card {
+    flex: 1;
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.stat-card h4 { margin: 0 0 10px 0; font-size: 14px; color: #666; }
+.stat-card span { font-size: 24px; font-weight: bold; color: #4a90e2; }
+
+/* --- ポジネガ比率バー --- */
+/* [物語]: 比率バー自体にも丸みを持たせて、有機的なデザインに */
+#ratio-bar-container {
+    display: flex;
+    height: 35px;             /* 少し高さを出して読みやすく */
+    border-radius: 50px;      /* [形]: 完全なカプセル型 */
+    overflow: hidden;
+    background: #F0EBE3;      /* 背景も少し温かいグレーに */
+    margin-bottom: 10px;
+}
+/* [物語]: ポジネガ比率バーの色を、下のラベルバッジ（コーラルとブルーグレー）と完全に同期させる */
+#ratio-p {
+    background-color: #FF8E72 !important; /* [色]: コーラルオレンジ（ラベルと統一） */
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: bold;
+    transition: width 0.5s ease;
+}
+
+#ratio-n {
+    background-color: #AAB4C1 !important; /* [色]: ブルーグレー（ラベルと統一） */
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: bold;
+    transition: width 0.5s ease;
+}
+
+#ratio-text { font-size: 12px; text-align: center; margin: 0; color: #888; }
+
+
+
+
+/* --- フレーズ詳細カード --- */
+.phrases-detail { margin-top: 30px; }
+
+/* [物語]: フレーズカードを少し有機的な形にする */
+.phrase-card {
+    border-bottom: 1px solid #F0EBE3;
+    padding: 1.5rem 0;
+    background: transparent;
+}
+
+.phrase-card:last-child {
+    border-bottom: none;
+}
+
+.p-text { margin: 0 0 10px 0; font-weight: bold; }
+
+/* [物語]: ラベルバッジをカプセル型にし、色を優しくする */
+.label-badge {
+    padding: 4px 16px;
+    border-radius: 50px;        /* [形]: 完全なカプセル型 */
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: white;
+    display: inline-block;
+    margin: 2px;
+}
+/* [物語]: ポジティブな比率バーを、コーラルオレンジで暖かく */
+.bg-pos {
+    background-color: #FF8E72 !important; /* [色]: コーラルオレンジ（血色感） */
+    border-radius: 50px;
+}
+
+/* [物語]: ネガティブな比率バーを、冷静なブルーグレーで */
+.bg-neg {
+    background-color: #AAB4C1 !important; /* [色]: 落ち着いたブルーグレー */
+    border-radius: 50px;
+}
+
+
+.summary-box {
+    background: #eef6ff;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    border: 1px solid #d0e3ff;
+}
+
+/* [物語]: AIのサマリー文を読みやすくする */
+#summary_text {
+    line-height: 1.8;
+    font-size: 1.1rem;
+    background-color: #FFF5F0; /* [色]: ほんのりピンクがかった背景で「温かな声」を演出 */
+    padding: 1.5rem;
+    border-radius: 16px;
+    border-left: 6px solid #FF8E72; /* [処理]: 左側にアクセントライン */
+}

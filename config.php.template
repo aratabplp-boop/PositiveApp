@@ -1,0 +1,7 @@
+<?php
+// これは見本です。実際の情報を記入して config.php として保存してください。
+define('GEMINI_API_KEY', 'YOUR_API_KEY_HERE');
+define('DB_HOST', 'YOUR_DB_HOST');
+define('DB_NAME', 'YOUR_DB_NAME');
+define('DB_USER', 'YOUR_DB_USER');
+define('DB_PASS', 'YOUR_DB_PASS');
