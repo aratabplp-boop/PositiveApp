@@ -1,4 +1,9 @@
 <?php
+
+// [処理]: 隠れているエラーをすべて画面にさらけ出す
+ini_set('display_errors', 1);
+error_reporting(E_ALL);
+
 // [物語：入力された会話をAIに届け、返ってきた詳細な判定をDBの2つのテーブルに刻む]
 
 require_once "db_init.php"; //扉を開ける鍵（$pdo）
@@ -12,8 +17,8 @@ if(!$input_text){
 }
 
 // ---1.Gemini APIへのリクエスト準備---
-const API_KEY = "";
-const API_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' . API_KEY;
+$apiKey = GEMINI_API_KEY;
+$apiUrl = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' . $apiKey;
 
 // [処理]：AIに「フレーズ分解」と「複数ラベル判定」を厳格に依頼する命令書
 $prompt = "あなたは親子の会話分析官、兼対話コーチです。以下の会話を親の発言フレーズ単位で分解し、各フレーズに該当するラベルを全て付与してJSONで返してください。
@@ -40,7 +45,7 @@ JSONフォーマット：
 " . $input_text;
 
 // [処理]：cURLを使ってGoogleのサーバーにデータを送ります
-$ch = curl_init(API_URL);
+$ch = curl_init($apiUrl);
 $payload = json_encode([
     "contents"=>[["parts" =>[["text" => $prompt]]]]
 ]);
@@ -48,6 +53,8 @@ $payload = json_encode([
 curl_setopt($ch, CURLOPT_POSTFIELDS, $payload);
 curl_setopt($ch, CURLOPT_HTTPHEADER, ["Content-Type: application/json"]);
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+// [処理]: SSL証明書の検証を一時的にスキップする（診断のため）
+curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
 $response = curl_exec($ch);
 // [調査用]：Googleから実際に届いた生のデータをログに残す
 file_put_contents('debug_api.log', $response);

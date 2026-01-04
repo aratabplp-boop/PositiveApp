@@ -1,7 +1,24 @@
 <?php
-// これは見本です。実際の情報を記入して config.php として保存してください。
-define('GEMINI_API_KEY', 'YOUR_API_KEY_HERE');
-define('DB_HOST', 'YOUR_DB_HOST');
-define('DB_NAME', 'YOUR_DB_NAME');
-define('DB_USER', 'YOUR_DB_USER');
-define('DB_PASS', 'YOUR_DB_PASS');
+// [処理]: サーバー名（HOST）に 'localhost' が含まれているか、または自分自身を指すIPかを判定
+$is_local = (
+    $_SERVER['HTTP_HOST'] === 'localhost' || 
+    $_SERVER['SERVER_ADDR'] === '127.0.0.1' || 
+    $_SERVER['SERVER_ADDR'] === '::1'
+);
+
+if ($is_local) {
+    // --- ローカル開発環境 (XAMPP / MAMPなど) ---
+    define('DB_HOST', 'localhost');
+    define('DB_NAME', 'positive_words_analysis'); 
+    define('DB_USER', 'root');
+    define('DB_PASS', ''); 
+} else {
+    // --- さくらサーバー本番環境 ---
+    define('DB_HOST', 'mysql80.aratakayamoyan.sakura.ne.jp');
+    define('DB_NAME', 'aratakayamoyan_app_db');
+    define('DB_USER', 'aratakayamoyan');
+    define('DB_PASS', '');
+}
+
+// Gemini APIキー（共通）
+define('GEMINI_API_KEY', '');

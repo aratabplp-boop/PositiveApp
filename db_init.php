@@ -1,12 +1,18 @@
 <?php
 // --- [設定の物語：PHPがデータベースにアクセスするための鍵を準備する] ---
 
-// [情報をどこから受け取り]：サーバーの基本設定情報を定義します。
+// [情報をどこから受け取り]：サーバーの基本設定情報を定義。
 // [変数とその意味]：
-const DB_HOST = "localhost" ; //データベースの住所
-const DB_NAME = "positive_words_analysis"; //DBの名前
-const DB_USER = "root"; //データベースに入るためのユーザー名（管理者）
-const DB_PASS = ""; //データベースに入るためのパスワード（初期は空）
+// const DB_HOST = "localhost" ; //データベースの住所
+// const DB_NAME = "positive_words_analysis"; //DBの名前
+// const DB_USER = "root"; //データベースに入るためのユーザー名（管理者）
+// const DB_PASS = ""; //データベースに入るためのパスワード（初期は空）
+
+
+// [処理]: 外部の設定ファイルから「住所・名前・ユーザー・パスワード」を読み込む
+// [意味]: config.php が「今いる場所（ローカルかサーバーか）」を自動判別。
+require_once 'config.php';
+
 
 
 try{
